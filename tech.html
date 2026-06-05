@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tech - SuperNovaAI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+<div class="logo">SuperNovaAI</div>
+<div class="links">
+<a href="index.html">Home</a>
+<a href="contact.html">Contact</a>
+<a href="waitlist.html">Waitlist</a>
+<a href="tech.html">Tech</a>
+</div>
+</nav>
+
+<section class="section">
+
+<h2>🚀 Sci-Fi Tech Updates</h2>
+
+<p>We are using a sci-fi sample dataset because most free real news APIs block browser requests or require API keys, so this ensures the page always loads and displays content reliably for demonstration purposes.</p>
+
+<div>
+<button onclick="showAll()">All</button>
+<button onclick="showShort()">Short</button>
+<button onclick="showLong()">Long</button>
+</div>
+
+<div id="news" class="grid"></div>
+
+</section>
+
+<script>
+
+let allNews = []
+
+fetch("https://api.sampleapis.com/futurama/episodes")
+.then(res => res.json())
+.then(data => {
+
+allNews = data.slice(0, 20)
+showAll()
+
+})
+
+function display(items){
+
+let news = document.getElementById("news")
+news.innerHTML = ""
+
+items.forEach(item => {
+
+news.innerHTML += "<div class='card'><h3>" + item.title + "</h3><p>" + item.desc + "</p></div>"
+
+})
+
+}
+
+function showAll(){
+display(allNews)
+}
+
+function showShort(){
+display(allNews.filter(x => (x.title || "").length < 25))
+}
+
+function showLong(){
+display(allNews.filter(x => (x.title || "").length >= 25))
+}
+
+</script>
+
+</body>
+</html>

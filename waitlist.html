@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Waitlist</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+<div class="logo">SuperNovaAI</div>
+<div class="links">
+<a href="index.html">Home</a>
+<a href="contact.html">Contact</a>
+<a href="waitlist.html">Waitlist</a>
+<a href="tech.html">Tech</a>
+</div>
+</nav>
+
+<section class="section">
+<h2>Join Waitlist</h2>
+
+<form id="waitlistForm" class="form">
+
+<input type="email" id="waitEmail" placeholder="Email" required>
+
+<div class="radio-group">
+<label><input type="radio" name="updates" value="Yes" checked>Yes</label>
+<label><input type="radio" name="updates" value="No">No</label>
+</div>
+
+<button type="submit">Join</button>
+
+</form>
+</section>
+
+<script>
+
+document.getElementById("waitlistForm").addEventListener("submit", function(e){
+
+e.preventDefault()
+
+let email = document.getElementById("waitEmail").value
+let updates = document.querySelector('input[name="updates"]:checked').value
+
+alert("Email: " + email + "\nUpdates: " + updates)
+
+})
+
+</script>
+
+</body>
+</html>
